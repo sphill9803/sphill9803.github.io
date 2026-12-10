@@ -3,281 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>장성필 | Physical AI · VLA Researcher</title>
-<meta name="description" content="실제 양팔 로봇에서 텔레옵 데이터 수집, VLA 학습, Jetson 엣지 배포, 실기 검증까지 설계하고 이끌어 온 장성필의 포트폴리오.">
-<meta property="og:title" content="장성필 | Physical AI · VLA Researcher">
-<meta property="og:description" content="실제 로봇에서 끝까지 돌아가는 VLA를 만듭니다.">
-<meta property="og:image" content="assets/video/can-sort-compare.jpg">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>장성필</title>
+<meta name="description" content="장성필 · 로봇 학습 엔지니어">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root {
-  --ink: #16202A; --paper: #F7F5F0; --card: #FFFFFF; --line: #E3DED4;
-  --soft: #4A5563; --mute: #6B7480; --accent: #C2541A; --blue: #2F6690;
-  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  font-size: 17px; line-height: 1.7; word-break: keep-all;
-}
-a { color: var(--blue); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-
-nav { position: sticky; top: 0; z-index: 10; background: rgba(247,245,240,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-nav .wrap { display: flex; gap: 22px; align-items: center; height: 56px; overflow-x: auto; white-space: nowrap; }
-nav b { margin-right: auto; font-size: 16px; }
-nav a { color: var(--soft); font-size: 15px; }
-
-header { padding: 88px 0 56px; }
-.eyebrow { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; margin: 0 0 14px; }
-h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.2; margin: 0 0 20px; letter-spacing: -.02em; }
-h1 span { color: var(--accent); }
-.tagline { font-size: 19px; color: var(--soft); max-width: 760px; margin: 0 0 28px; }
-.contact { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; }
-.contact span { color: var(--mute); }
-
-section { padding: 56px 0; border-top: 1px solid var(--line); }
-h2 { font-size: 28px; margin: 0 0 28px; letter-spacing: -.01em; }
-h3 { font-size: 22px; margin: 0 0 6px; }
-p { margin: 0 0 14px; }
-
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 8px; }
-.stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-.stat .n { font-family: var(--mono); font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1.2; }
-.stat .c { font-size: 14px; color: var(--soft); margin-top: 6px; line-height: 1.5; }
-
-.skills { display: grid; grid-template-columns: 200px 1fr; gap: 10px 24px; }
-.skills dt { font-weight: 700; }
-.skills dd { margin: 0; color: var(--soft); }
-
-.exp-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
-.period { font-family: var(--mono); font-size: 14px; color: var(--mute); }
-ul.tight { margin: 10px 0 0; padding-left: 20px; }
-ul.tight li { margin-bottom: 6px; }
-
-.project { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 32px; margin-bottom: 28px; }
-.project .role { font-size: 15px; color: var(--accent); font-weight: 600; margin-bottom: 16px; }
-.project h4 { font-size: 15px; font-family: var(--mono); letter-spacing: .06em; color: var(--mute); text-transform: uppercase; margin: 22px 0 8px; }
-.stack { font-family: var(--mono); font-size: 13px; color: var(--blue); margin-top: 18px; line-height: 1.6; }
-
-.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 6px 0 4px; }
-.flow div { flex: 1 1 130px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: var(--soft); }
-.flow div b { display: block; color: var(--ink); font-size: 15px; }
-.flow div.k { background: var(--ink); border-color: var(--ink); color: #C9D3DC; }
-.flow div.k b { color: #F7F5F0; }
-
-table { border-collapse: collapse; width: 100%; font-size: 15px; margin-top: 6px; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-th { color: var(--mute); font-weight: 600; }
-td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
-
-.videos { display: grid; gap: 16px; margin-top: 10px; }
-.videos.h { grid-template-columns: repeat(2, 1fr); }
-.videos.v { grid-template-columns: repeat(3, 1fr); }
-.videos.v5 { grid-template-columns: repeat(5, 1fr); gap: 12px; }
-figure.compare { max-width: 640px; margin: 8px auto 0; }
-.videos.remy { grid-template-columns: 240px 1fr; gap: 28px; align-items: start; }
-figure { margin: 0; }
-video { width: 100%; display: block; border-radius: 12px; background: #DDD8CE; }
-figcaption { font-size: 14px; color: var(--soft); margin-top: 8px; line-height: 1.5; }
-figcaption b { color: var(--ink); }
-.tag { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 1px 8px; border-radius: 99px; background: #F2E4D8; color: #8A3A10; margin-left: 4px; }
-
-footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; }
-
-@media (max-width: 760px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .skills { grid-template-columns: 1fr; gap: 2px; }
-  .skills dd { margin-bottom: 12px; }
-  .videos.h { grid-template-columns: 1fr; }
-  .videos.v, .videos.v5 { grid-template-columns: repeat(2, 1fr); }
-  figure.compare { max-width: 640px; margin: 8px auto 0; }
-.videos.remy { grid-template-columns: 1fr; }
-  .videos.remy figure { max-width: 260px; }
-  .project { padding: 22px; }
-  nav a.opt { display: none; }
-}
+  :root { --fg: #141414; --muted: #737373; --line: #e8e8e8; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; color: var(--fg); background: #fff; font: 16px/1.75 "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; word-break: keep-all; }
+  main { max-width: 680px; margin: 0 auto; padding: 88px 24px 96px; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0; }
+  .sub { color: var(--muted); margin: 2px 0 0; }
+  .links { margin: 18px 0 0; color: var(--muted); }
+  .links a { color: var(--fg); }
+  p { margin: 0 0 14px; }
+  section { margin-top: 72px; }
+  h2 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 0 0 24px; }
+  article { padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--line); }
+  article:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  .head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 10px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 0; }
+  .when { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  figure { margin: 20px 0; }
+  video { display: block; width: 100%; background: #f2f2f2; border-radius: 4px; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .two { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; align-items: start; }
+  .three video, .two .tall video { aspect-ratio: 9 / 16; object-fit: cover; }
+  .three figure, .two figure { margin: 0; }
+  .three, .two { margin: 20px 0 22px; }
+  .row { display: flex; justify-content: space-between; gap: 16px; }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { margin-bottom: 6px; }
+  footer { margin-top: 88px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 560px) {
+    main { padding-top: 56px; }
+    .two { grid-template-columns: 1fr; }
+    .head, .row { flex-direction: column; gap: 0; }
+  }
 </style>
 </head>
 <body>
+<main>
 
-<nav><div class="wrap">
-  <b>장성필</b>
-  <a href="#introduce">Introduce</a>
-  <a href="#skills" class="opt">Skills</a>
-  <a href="#experience">Experience</a>
-  <a href="#projects">Projects</a>
-  <a href="#education" class="opt">Education</a>
-</div></nav>
-
-<header><div class="wrap">
-  <p class="eyebrow">Robot Learning · VLA</p>
+<header>
   <h1>장성필</h1>
-  <p class="tagline">조리 로봇의 고기 인식 AI로 시작해, 불이 났을 때의 로봇 동작을 설계하다 로봇 제어를 맡게 됐습니다. 지금은 양팔 로봇의 VLA 셀을 만들고, 실기에서 무엇이 느리고 왜 끊기는지 재서 고치는 일을 하고 있습니다.</p>
-  <div class="contact">
-    <a href="mailto:sphill9803@gmail.com">sphill9803@gmail.com</a>
-    <a href="https://github.com/sphill9803">github.com/sphill9803</a>
-    <span>비욘드허니컴 AI Researcher · Seoul</span>
-  </div>
-</div></header>
+  <p class="sub">로봇 학습 엔지니어 · 서울</p>
+  <p class="links"><a href="mailto:sphill9803@gmail.com">sphill9803@gmail.com</a> · <a href="https://github.com/sphill9803">GitHub</a></p>
+</header>
 
-<section id="introduce"><div class="wrap">
-  <h2>Introduce</h2>
-  <p>2024년 비욘드허니컴에 입사해 숯불 그릴 조리 로봇의 인식 알고리즘을 AI로 바꾸는 일부터 했습니다. 고기 인식, 멀티채널 인스턴스 분할, 마이야르(갈변) 인식을 만들었고, 불감지 AI를 만들면서 처음으로 로봇이 어떻게 움직여야 하는지를 설계하게 됐습니다. 어떤 고기든 구울 수 있는 범용 굽기 동작을 만들려다 보니 모터 제어까지 직접 하게 됐습니다.</p>
-  <p>하드웨어가 붙어 있으면 디버깅하는 재미가 있고, 짠 코드가 바로 눈앞에서 움직이는 게 좋아서 로봇에 남았습니다. 2026년 회사가 VLA로 방향을 틀면서 AI 2명, SW 1명, HW 5명인 팀에서 VLA 셀의 소프트웨어 대부분과 모델 서빙, 배포를 맡고 있습니다.</p>
-  <div class="stats">
-    <div class="stat"><div class="n">37.5→17.5</div><div class="c">캔 분리수거 한 번 (s)<br>GPU 대기 정리 + 장면 캐싱</div></div>
-    <div class="stat"><div class="n">15→0.53</div><div class="c">실행 전 계획 단계 (s)<br>쉬는 동안 장면 미리 인식</div></div>
-    <div class="stat"><div class="n">18/20</div><div class="c">대표 시연 태스크<br>실기 추론 성공</div></div>
-    <div class="stat"><div class="n">246→177</div><div class="c">VLA 추론 왕복 (ms)<br>Rust · LibTorch · CUDA Graph</div></div>
-  </div>
-</div></section>
+<section>
+  <p>조리 로봇의 고기 인식 AI로 일을 시작했습니다. 불이 났을 때 로봇이 어떻게 움직여야 할지 설계하다가 제어를 맡게 됐고, 지금은 양팔 로봇이 한 문장 지시로 일을 끝내도록 VLA 셀을 만들고 있습니다.</p>
+  <p>실기에서 느린 곳과 끊기는 곳을 직접 재서 고치는 일을 좋아합니다. 2024년부터 비욘드허니컴에서 일하고 있습니다.</p>
+</section>
 
-<section id="skills"><div class="wrap">
-  <h2>Skills</h2>
-  <dl class="skills">
-    <dt>VLA · Robot Learning</dt><dd>X-VLA, π0.5, SmolVLA, ACT, LeRobot, Flow Matching(CFM), DoRA/PEFT, Imitation Learning, SAC</dd>
-    <dt>VLM · Perception</dt><dd>Embodied-R1.5, Florence-2, DINOv3, ALPS, SAM 3, SAM 2, OWLv2, YOLO</dd>
-    <dt>Training · Serving</dt><dd>PyTorch, LibTorch, TorchScript, CUDA Graph, vLLM(FP8), Ray, MLflow, ONNX</dd>
-    <dt>Robot · Control</dt><dd>OpenArm 2.0, Remy, Indy7, reBot, CAN-FD(SocketCAN), Dynamixel, IK/FK, 중력보상, DMP·ProMP</dd>
-    <dt>Data Collection</dt><dd>VR 텔레옵(Meta Quest 3S, WebRTC), 리더암 텔레옵, UMI 핸드헬드 수집</dd>
-    <dt>Simulation</dt><dd>Isaac Sim</dd>
-    <dt>Language · System</dt><dd>Python, Rust, C++, TypeScript, ZeroMQ, gRPC, Jetson AGX Orin, Ubuntu</dd>
-  </dl>
-</div></section>
+<section>
+  <h2>작업</h2>
 
-<section id="experience"><div class="wrap">
-  <h2>Experience</h2>
-  <div class="exp-head"><h3>비욘드허니컴 · AI Researcher</h3><span class="period">2024.01 – 현재</span></div>
-  <p style="color:var(--soft);">AI 2명, SW 1명, HW 5명 팀. 저는 셀 소프트웨어, 서빙과 배포를 맡았고, 다른 AI 엔지니어와 함께 모델을 학습하며 d-FiLM, ALPS, 토큰화, 하이퍼파라미터를 직접 다뤘습니다.</p>
-  <ul class="tight">
-    <li><b>2026.10 – 현재</b> · bh-RFM 양팔 로봇 셀: 설계와 구현 대부분, 배포 전담, Remy V4 정책 배포</li>
-    <li><b>2026.07 – 2026.11</b> · OpenArm 양팔 VLA: MIT 모드 제어, 서빙·배포, 모델 개선 코드</li>
-    <li><b>2026.05</b> · Indy7·reBot: LeRobot 텔레옵 수집, ACT·SmolVLA 비교, Isaac Sim 비대칭 SAC</li>
-    <li><b>2024.01 – 2026</b> · 숯불 그릴 조리 로봇: 고기·갈변 인식 AI, 불감지 AI와 화재 시 동작, 굽기 동작을 위한 모터 제어</li>
-    <li><b>인프라·도구</b> · 대시보드, 데이터 수집용 Datahub 스튜디오, UMI 수집 SW(경로 변환, tracker), RAID, Tailnet</li>
-  </ul>
-</div></section>
-
-<section id="projects"><div class="wrap">
-  <h2>Projects</h2>
-
-  <article class="project">
-    <div class="exp-head"><h3>bh-RFM · 한 문장 지시로 여러 미션을 이어 하는 양팔 로봇 셀</h3><span class="period">2026.10 – 현재</span></div>
-    <div class="role">설계와 구현 대부분, 배포 전담 · OpenArm 2.0 · Jetson AGX Orin · Remy V4</div>
-    <p>"책상 정리해" 한 문장으로 로봇이 캔을 버리고, 컵을 붓고, 쟁반을 치우게 만드는 셀입니다. VLA 하나로는 긴 작업의 순서와 완료를 판단하지 못해서, 장면을 이해하는 ER 모델(Embodied-R1.5)과 행동을 만드는 VLA를 나눴습니다. 카메라, 로봇, ER, SAM 3, VLA를 8개 서비스로 나눠 Jetson 한 대에서 돌리고, 이 코드는 대부분 제가 짰습니다.</p>
-    <div class="flow">
-      <div><b>관측</b>머리 RGB-D, 손목 RGB ×2</div>
-      <div class="k"><b>ER</b>물체 목록, 미션 완료 판정</div>
-      <div><b>스케줄러</b>다음 미션 선택</div>
-      <div class="k"><b>VLA</b>X-VLA · π0.5, 32행 청크</div>
-      <div><b>로봇</b>IK → CAN 서보 200 Hz</div>
+  <article>
+    <div class="head"><h3>양팔 로봇 VLA 셀</h3><span class="when">2026 – 현재</span></div>
+    <p>장면을 이해하는 ER 모델(Embodied-R1.5)과 행동을 만드는 VLA를 나눠서, "책상 정리해" 같은 지시를 여러 미션으로 쪼개 끝까지 하게 만든 셀입니다. 카메라, ER, SAM 3, VLA, 로봇 제어를 서비스 여덟 개로 나눠 Jetson 한 대에서 돌립니다. 설계와 코드 대부분을 맡았습니다.</p>
+    <p>처음에는 캔 두 개를 치우는 데 37.5초가 걸렸습니다. 기록을 보니 로봇이 움직이는 시간보다 기다리는 시간이 길었습니다. GPU가 필요 없는 단계도 GPU를 기다렸고, 탁자가 그대로여도 매번 장면을 처음부터 다시 인식했습니다. 이 두 가지를 고치고 17.5초가 됐습니다.</p>
+    <div class="two">
+      <figure><video src="assets/video/can-sort-compare.mp4" poster="assets/video/can-sort-compare.jpg" muted loop playsinline preload="none"></video>
+        <figcaption>왼쪽이 고치기 전, 오른쪽이 고친 뒤입니다.</figcaption></figure>
+      <figure class="tall"><video src="assets/video/remy-can.mp4" poster="assets/video/remy-can.jpg" muted loop playsinline preload="none"></video>
+        <figcaption>같은 소프트웨어로 Remy에서.</figcaption></figure>
     </div>
-
-    <h4>Story · 기다리는 시간을 줄여 37.5 s → 17.5 s</h4>
-    <figure class="compare"><video src="assets/video/can-sort-compare.mp4" poster="assets/video/can-sort-compare.jpg" muted loop playsinline preload="none" controls></video>
-      <figcaption><b>캔 분리수거, 최적화 전 37.5 s → 후 17.5 s</b> <span class="tag">X-VLA</span><br>같은 태스크의 실기 영상 두 개를 같은 시작점에 맞춰 나란히 놓았습니다. 2배속으로 재생하며, 위의 타이머는 실제 경과 시간입니다.</figcaption></figure>
-    <p style="margin-top:18px;">처음에는 캔 두 개를 통에 넣는 데 37.5초가 걸렸습니다. 실행 기록을 단계별로 보니 로봇이 움직이는 시간보다 기다리는 시간이 더 길었습니다. ER과 SAM 단계가 GPU를 쓰지 않는 구간에서도 GPU 대기를 하고 있었고, 미션을 시작할 때마다 탁자가 그대로여도 장면을 처음부터 다시 인식했습니다.</p>
-    <p>GPU 대기는 실제로 GPU를 쓰는 단계에만 걸리게 고쳤습니다. 그리고 로봇이 쉬는 동안 탁자를 미리 인식해 두었다가, 실행 시점 장면이 같으면 그 결과를 재사용하게 했습니다. 사람이 컵 위치만 옮긴 경우에는 SAM 3로 옮겨진 물건만 다시 찾고 ER은 부르지 않습니다.</p>
-    <table>
-      <tr><th>단계 (기록 재생 측정)</th><th class="num">이전</th><th class="num">이후</th></tr>
-      <tr><td>실행 전 계획, 장면 캐싱</td><td class="num">15.0 s</td><td class="num">0.53 s</td></tr>
-      <tr><td>버리기 뒤 재관측, ER → SAM 3</td><td class="num">9–13 s</td><td class="num">약 2 s</td></tr>
-      <tr><td>캔 분리수거 한 번 (실기)</td><td class="num">37.5 s</td><td class="num">17.5 s</td></tr>
-    </table>
-
-    <h4>그 밖에 직접 부딪힌 문제</h4>
-    <ul class="tight">
-      <li><b>Python을 걷어낸 이유:</b> Jetson 한 대에 모델 세 개, 카메라 세 대, CAN 버스 두 개가 같이 돌았습니다. 운영 경로를 Rust와 LibTorch로 옮기며 같은 입력에 같은 출력이 나오는지 먼저 맞췄고(IK 차이 1.2e-15 rad 이하), IK는 27.2 → 4.1 ms, VLA 왕복은 246 → 177 ms가 됐습니다.</li>
-      <li><b>완료 판정 환각:</b> 4B ER에게 물체 목록과 미션 판정을 한 번에 물으면 하지도 않은 일을 완료라고 했습니다. 질문을 둘로 나누고, 완료는 정해 둔 체크 항목을 코드가 집계하게 바꿨습니다.</li>
-      <li><b>좌표를 무시하는 모델:</b> bbox를 10 cm 옮겨도 예측 끝점이 거의 움직이지 않았습니다. 학습 때 bbox jitter를 최대 2.5배로 준 게 원인이어서 0.15로 줄인 레시피로 다시 맞췄습니다.</li>
-      <li><b>손목 카메라 노출:</b> 팔을 들면 창문과 형광등 때문에 영상의 5–19%가 하얗게 날아갔습니다. 노출을 120 Hz 깜빡임 한 주기(8.3 ms)로 맞춰 0.17%로 줄였습니다.</li>
-    </ul>
-    <div class="videos remy" style="margin-top:18px;">
-      <figure><video src="assets/video/remy-can.mp4" poster="assets/video/remy-can.jpg" muted loop playsinline preload="none" controls></video>
-        <figcaption><b>Remy V4에서 캔 집기</b> <span class="tag">Remy</span></figcaption></figure>
-      <p style="color:var(--soft); font-size:15px;">같은 셀 소프트웨어로 자사 양팔 로봇 Remy V4에 정책을 배포해 실행한 장면입니다. UMI 핸드헬드 장비로 모은 시연을 경로 변환과 tracker 코드로 로봇 학습 데이터로 바꿨습니다(장비 하드웨어 설계는 다른 분이 했습니다).</p>
-    </div>
-    <p class="stack">Rust · LibTorch · TorchScript · CUDA Graph · vLLM(FP8) · ZeroMQ · SAM 3 · SocketCAN · TypeScript</p>
+    <p>Python으로 돌던 실행 경로는 Rust와 LibTorch로 옮겼습니다. 옮기기 전에 같은 입력에서 같은 출력이 나오는지부터 맞췄고, VLA 한 번 왕복이 246 ms에서 177 ms가 됐습니다.</p>
   </article>
 
-  <article class="project">
-    <div class="exp-head"><h3>OpenArm 양팔 VLA · 관절이 뚝뚝 끊기는 문제부터 실기 18/20까지</h3><span class="period">2026.07 – 2026.11</span></div>
-    <div class="role">제어·서빙·배포, 모델 개선 코드 · OpenArm 2.0 · Damiao 모터</div>
-    <p>브레이크도 힘 센서도 없는 양팔 로봇으로 캔 분리수거, 물 붓기, 컵 다루기 같은 카페 작업을 시연만 보고 하게 만드는 프로젝트였습니다. 저는 제어, 서빙, 배포를 맡으면서 다른 AI 엔지니어와 함께 모델을 직접 학습하고, d-FiLM 조건 주입, ALPS, 토큰화, 하이퍼파라미터를 조정했습니다.</p>
-    <div class="videos v">
-      <figure><video src="assets/video/pour-water.mp4" poster="assets/video/pour-water.jpg" muted loop playsinline preload="none" controls></video>
-        <figcaption><b>물 붓기</b> <span class="tag">X-VLA</span></figcaption></figure>
-      <figure><video src="assets/video/cup-holder.mp4" poster="assets/video/cup-holder.jpg" muted loop playsinline preload="none" controls></video>
-        <figcaption><b>홀더에서 컵 꺼내기</b> <span class="tag">X-VLA</span></figcaption></figure>
-      <figure><video src="assets/video/straw-pi05.mp4" poster="assets/video/straw-pi05.jpg" muted loop playsinline preload="none" controls></video>
-        <figcaption><b>빨대 집기</b> <span class="tag">π0.5</span></figcaption></figure>
+  <article>
+    <div class="head"><h3>VLA 모델 학습</h3><span class="when">2026</span></div>
+    <p>빨대 집기, 물 버리기, 홀더 벗기기를 시연 데이터로 학습했습니다. 다른 엔지니어와 함께 학습하면서 저는 목표 좌표를 행동 블록에 넣는 d-FiLM, 손목 카메라 인코더(ALPS), 토큰화, 하이퍼파라미터를 맡았습니다.</p>
+    <div class="three">
+      <figure><video src="assets/video/straw-pi05.mp4" poster="assets/video/straw-pi05.jpg" muted loop playsinline preload="none"></video><figcaption>빨대 집기</figcaption></figure>
+      <figure><video src="assets/video/pour-water.mp4" poster="assets/video/pour-water.jpg" muted loop playsinline preload="none"></video><figcaption>물 버리기</figcaption></figure>
+      <figure><video src="assets/video/cup-holder.mp4" poster="assets/video/cup-holder.jpg" muted loop playsinline preload="none"></video><figcaption>홀더 벗기기</figcaption></figure>
     </div>
-
-    <h4>Story · MIT 모드로 바꾸고 나서 관절이 끊겼던 문제</h4>
-    <p>위치·속도 명령(PosVel)으로 움직이던 모터를 MIT 모드로 바꾸자, Kp·Kd·토크 피드포워드와 속도 프로파일을 모두 직접 정해야 했습니다. VLA를 처음 올렸을 때 관절이 뚝뚝 끊겼는데 원인이 하나가 아니었습니다. 모델 추론 지연, 보낸 명령과 실제 관절 사이의 FK 오차, 목표 속도와 목표 위치를 함께 기록해 보면서 Kp·Kd를 다시 잡았고, 청크를 이어 재생하는 코드를 새로 짰습니다. 이때 지연시간 10 ms 차이로도 동작이 달라진다는 걸 몸으로 배웠습니다.</p>
-    <p>청크 사이 이음새는 이전 계획의 남은 구간으로 다음 청크를 유도하는 RTC 방식으로 바꿨습니다. 실기 녹화 23편, 이음새 128곳에서 최대 가속도 p95가 1,546 °/s²에서 1,015 °/s²로 줄었습니다.</p>
-
-    <h4>모델에 넣은 개선점</h4>
-    <div class="flow">
-      <div><b>손끝 이력</b>측정한 EE 궤적</div>
-      <div class="k"><b>궤적 계획</b>미래 손끝 궤적 예측</div>
-      <div class="k"><b>기본 정책</b>X-VLA 미세조정</div>
-      <div class="k"><b>잔차 보정</b>Flow Matching 헤드</div>
-      <div><b>실행</b>30 Hz 청크 → IK</div>
-    </div>
-    <ul class="tight">
-      <li>새 데이터를 넣으면 기존 동작을 잊는 문제가 있어, 기존·신규 표본을 5:5로 섞은 DoRA를 실기 기준 모델로 정했습니다.</li>
-      <li>기본 정책의 청크에 보정량을 더하는 잔차 헤드를 붙이고, 같은 요청의 영상 특징을 한 번만 계산해 두 헤드가 같이 쓰게 했습니다.</li>
-      <li>궤적 계획을 20 cm 바꿔도 정책 출력이 0.09 mm밖에 움직이지 않는 걸 진단해, 계획 조건이 약하다는 근거로 다음 설계에 반영했습니다.</li>
-      <li>불판 긁기에서 위치로 누르면 날끝이 5–98 mm 들렸고, 토크 피드포워드로 누르면 0–0.5 mm였습니다(실측 112회).</li>
-    </ul>
-    <h4>Results</h4>
-    <ul class="tight">
-      <li>VR 텔레옵·리더암 수집과 3캠 동기 검수로 7개 태스크 1,156편(성공 1,050편)</li>
-      <li>대표 시연 태스크 실기 20회 추론 중 약 18회 성공</li>
-    </ul>
-    <p class="stack">X-VLA · π0.5 · DoRA · Flow Matching · DINOv3 · PyTorch · Ray · MLflow · Damiao MIT mode</p>
+    <p>처음 정책은 목표를 10 cm 옮겨도 손이 거의 따라가지 않았습니다. d-FiLM을 넣은 뒤로 목표를 따라가기 시작했고, 이 구조는 이후 기본 구조가 됐습니다. 세 작업 모두 실기 20번 중 7번 성공하던 것이 18번까지 올라왔습니다.</p>
   </article>
 
-  <article class="project">
-    <div class="exp-head"><h3>Indy7 · reBot · 양팔 전에 단일 팔로 먼저 검증</h3><span class="period">2026.05</span></div>
-    <div class="role">설계·구현 · Neuromeka Indy7 · reBot Arm B601-DM</div>
-    <p>Indy7과 7축 Dynamixel 리더암을 LeRobot 플러그인으로 묶어 30–50 Hz로 텔레옵하고 데이터를 모았습니다. 같은 데이터로 ACT와 SmolVLA를 학습해 보니 정밀하게 반복하는 집기에서는 ACT가, 데이터가 적거나 언어 지시가 필요한 경우에는 SmolVLA가 나았습니다. 이 경험이 양팔에서 X-VLA의 액션 헤드를 따로 다루는 설계로 이어졌습니다. 강화학습 쪽은 Isaac Sim의 정답 상태를 critic만 보는 비대칭 SAC로 pick-and-place를 학습했습니다.</p>
-    <p class="stack">LeRobot · ACT · SmolVLA · SAC · Isaac Sim · PyQt6 · Rerun</p>
+  <article>
+    <div class="head"><h3>모터 제어</h3><span class="when">2026</span></div>
+    <p>위치·속도 명령으로 움직이던 모터를 MIT 모드로 바꾸자 VLA를 올렸을 때 관절이 뚝뚝 끊겼습니다. 추론 지연, 보낸 명령과 실제 관절의 차이, 목표 속도를 같이 기록하면서 Kp·Kd를 다시 잡고 청크를 이어 재생하는 코드를 새로 짰습니다. 청크 사이 이음새는 RTC로 바꿔 가속도 피크를 3분의 1쯤 줄였습니다. 10 ms 차이로도 동작이 달라진다는 걸 여기서 배웠습니다.</p>
   </article>
 
-  <article class="project">
-    <div class="exp-head"><h3>숯불 그릴 조리 로봇 · 로봇 일을 시작한 곳</h3><span class="period">2024.01 – 2026</span></div>
-    <div class="role">인식 AI, 화재 대응, 굽기 제어 · 매장 운영 제품</div>
-    <p>처음 맡은 일은 조리 로봇의 인식 알고리즘을 AI로 바꾸는 것이었습니다. 고기 인식, 멀티채널 인스턴스 분할(MeatSegNet), 마이야르(갈변) 인식을 만들고 매장 장비에서 돌도록 ONNX로 양자화했습니다. 불감지 AI를 Raspberry Pi 엣지 서비스로 만들면서 "불이 나면 로봇이 어떻게 움직여야 하나"를 설계하게 됐고, 이후 범용 굽기 동작을 위해 모터 제어를 본격적으로 시작했습니다.</p>
-    <p class="stack">PyTorch · ONNX · YOLO · gRPC · Raspberry Pi · C++</p>
+  <article>
+    <div class="head"><h3>단일 팔 모방학습 · 강화학습</h3><span class="when">2026</span></div>
+    <p>양팔로 가기 전에 Indy7과 reBot으로 먼저 해 봤습니다. LeRobot으로 텔레옵 데이터를 모아 ACT와 SmolVLA를 비교했고, Isaac Sim에서 비대칭 SAC로 pick-and-place를 학습해 실기로 옮겼습니다.</p>
   </article>
-</div></section>
 
-<section id="education"><div class="wrap">
-  <h2>Education</h2>
-  <div class="exp-head"><h3>연세대학교 · 수학 / 컴퓨터과학 학사</h3><span class="period">2017.03 – 2025.02</span></div>
-  <p style="color:var(--soft);">GPA 3.83 / 4.3</p>
-</div></section>
+  <article>
+    <div class="head"><h3>조리 로봇 비전 AI</h3><span class="when">2024 – 2026</span></div>
+    <p>숯불 그릴 로봇이 쓰는 고기 인식, 다분광 인스턴스 분할, 외부광 제거, 불감지 모델을 만들고 매장 장비에서 돌도록 배포했습니다. 불감지가 들어간 뒤로 양념갈비나 직화 스테이크처럼 불이 잘 붙는 메뉴도 로봇이 구울 수 있게 됐습니다. 이 작업으로 AX 스프린트 국가과제에 선정됐습니다.</p>
+  </article>
+</section>
 
-<footer><div class="wrap">Last updated 2026.12 · © 장성필</div></footer>
+<section>
+  <h2>학력</h2>
+  <div class="row"><span>연세대학교 수학 · 컴퓨터과학 학사</span><span class="when">2017 – 2025</span></div>
+</section>
 
+<section>
+  <h2>도구</h2>
+  <p>Python, Rust, C++, PyTorch, LibTorch, vLLM, ONNX, LeRobot, Isaac Sim, Jetson, CAN-FD</p>
+</section>
+
+<footer>2026.12</footer>
+</main>
 <script>
-// 화면에 보이는 영상만 자동 재생해 데이터와 배터리를 아낍니다.
-const vids = document.querySelectorAll('video');
-const io = new IntersectionObserver(entries => {
-  for (const e of entries) {
-    const v = e.target;
-    if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); }
-    else if (!v.paused) v.pause();
-  }
-}, { threshold: 0.35 });
-vids.forEach(v => io.observe(v));
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: 0.4 });
+  document.querySelectorAll('video').forEach(v => io.observe(v));
 </script>
 </body>
 </html>
