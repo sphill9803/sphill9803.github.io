@@ -210,13 +210,13 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
       <div><b>관측</b>머리 RGB-D, 손목 RGB ×2</div>
       <div class="k"><b>ER</b>Embodied-R1.5 (4B), 미션 판정</div>
       <div><b>스케줄러</b>다음 미션 선택</div>
-      <div class="k"><b>VLA</b>X-VLA · π0.5, 32행 청크</div>
+      <div class="k"><b>VLA</b>Octo · X-VLA · π0.5</div>
       <div><b>로봇</b>IK → CAN-FD 서보</div>
     </div>
 
     <h4>Story · 기다리는 시간을 줄여 37.5 s → 17.5 s</h4>
     <figure class="compare"><video src="assets/video/can-sort-compare.mp4" poster="assets/video/can-sort-compare.jpg" muted loop playsinline preload="none" controls></video>
-      <figcaption><b>캔 분리수거, 최적화 전 37.5 s → 후 17.5 s</b> <span class="tag">X-VLA</span><br>같은 태스크의 실기 영상 두 개를 같은 시작점에 맞춰 나란히 놓았습니다. 위의 타이머는 실제 경과 시간입니다.</figcaption></figure>
+      <figcaption><b>캔 분리수거, 최적화 전 37.5 s → 후 17.5 s</b> <span class="tag">Octo</span><br>같은 태스크의 실기 영상 두 개를 같은 시작점에 맞춰 나란히 놓았습니다. 위의 타이머는 실제 경과 시간입니다.</figcaption></figure>
     <p style="margin-top:18px;">처음에는 캔 두 개를 통에 넣는 데 37.5초가 걸렸습니다. 실행 기록을 단계별로 보니 로봇이 움직이는 시간보다 기다리는 시간이 더 길었습니다. ER과 SAM 단계가 GPU를 쓰지 않는 구간에서도 GPU 대기를 하고 있었고, 미션을 시작할 때마다 탁자가 그대로여도 장면을 처음부터 다시 인식했습니다.</p>
     <p>GPU 대기는 실제로 GPU를 쓰는 단계에만 걸리게 고쳤습니다. 그리고 로봇이 쉬는 동안 탁자를 미리 인식해 두었다가, 실행 시점 장면이 같으면 그 결과를 재사용하게 했습니다. 사람이 컵 위치만 옮긴 경우에는 SAM 3로 옮겨진 물건만 다시 찾고 ER은 부르지 않습니다.</p>
     <table>
