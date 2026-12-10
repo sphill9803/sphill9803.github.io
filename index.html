@@ -131,7 +131,7 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
   <p>하드웨어가 붙어 있으면 디버깅하는 재미가 있고, 짠 코드가 바로 눈앞에서 움직이는 게 좋아서 로봇에 남았습니다. 2026년 6월 회사가 VLA로 방향을 틀면서 단일 팔에서 시작해 9월부터 양팔, 11월부터 자체 액추에이터 로봇까지 VLA 모델을 직접 설계하고 학습해 왔습니다. 공개 모델을 그대로 쓰기보다 실기에서 드러난 실패의 원인을 찾아 구조와 데이터를 바꾸는 쪽이고, 그 모델이 실제로 매끄럽게 움직이도록 서보 제어까지 맡고 있습니다.</p>
   <div class="stats">
     <div class="stat"><div class="n">7→18</div><div class="c">VLA 실기 성공 (20회 중)<br>빨대 · 물 버리기 · 홀더</div></div>
-    <div class="stat"><div class="n">0.02→0.61</div><div class="c">목표 추종도<br>목표 조건 구조 설계</div></div>
+    <div class="stat"><div class="n">2.5–4.8cm</div><div class="c">목표 10 cm 이동 시 손끝 반응<br>d-FiLM 설계 · 실기 (이전 ≈ 0)</div></div>
     <div class="stat"><div class="n">−45%</div><div class="c">양팔 5–15 Hz 진동<br>MIT 서보 재설계, 실기 A/B</div></div>
     <div class="stat"><div class="n">37.5→17.5</div><div class="c">캔 분리수거 한 번 (s)<br>ER + VLA 셀 최적화</div></div>
   </div>
@@ -140,7 +140,7 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
 <section id="skills"><div class="wrap">
   <h2>Skills</h2>
   <dl class="skills">
-    <dt>VLA · Robot Learning</dt><dd>X-VLA, π0.5, SmolVLA, ACT, LeRobot, Flow Matching, FiLM 조건, DoRA/PEFT, Imitation Learning, SAC</dd>
+    <dt>VLA · Robot Learning</dt><dd>X-VLA, π0.5, Octo, SmolVLA, ACT, LeRobot, Flow Matching, FiLM 조건, DoRA/PEFT, Imitation Learning, SAC</dd>
     <dt>Robot · Control</dt><dd>MIT 모드 토크 제어(PD + FF), RTC, CAN-FD(SocketCAN), IK/FK, 중력보상, DMP, OpenArm 2.0, Remy, Indy7, reBot</dd>
     <dt>Data Collection</dt><dd>VR 텔레옵(Meta Quest 3S, WebRTC), 리더암 텔레옵, UMI 핸드헬드, 데이터셋 규격 · 검수 기준</dd>
     <dt>VLM · Perception</dt><dd>Embodied-R1.5, Florence-2, ALPS, DINOv3, SAM 3, OWLv2, YOLO</dd>
@@ -155,7 +155,7 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
   <div class="exp-head"><h3>비욘드허니컴 · AI Researcher</h3><span class="period">2024.01 – 현재</span></div>
   <p style="color:var(--soft);">AI 2명, SW 1명, HW 5명 팀. VLA 모델 설계 · 학습, 로봇 제어, 셀 소프트웨어와 배포를 맡고 있습니다.</p>
   <ul class="tight">
-    <li><b>2026.06 – 현재</b> · VLA 모델 설계 · 학습: 목표 조건(d-FiLM), 손목 인코더(ALPS), 3단 정책 구조, 데이터셋 규격 · 검수 기준</li>
+    <li><b>2026.06 – 현재</b> · VLA 모델 설계 · 학습: 정책 비교 · 선정, 목표 조건(d-FiLM), 손목 인코더(ALPS), 데이터셋 규격 · 검수 기준</li>
     <li><b>2026.09 – 현재</b> · 양팔 로봇 VLA 셀: ER + VLA 구조 설계, 추론 최적화, Jetson 배포, 11월부터 자체 액추에이터 로봇 Remy 이식</li>
     <li><b>2026.07 – 2026.11</b> · 로봇 제어: MIT 모드 서보(PD + 토크 피드포워드), 청크 재생, RTC</li>
     <li><b>2026.05 – 2026.08</b> · Indy7 · reBot: LeRobot 텔레옵 수집, ACT · SmolVLA 비교, Isaac Sim 비대칭 SAC</li>
@@ -179,17 +179,17 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
         <figcaption><b>빨대 집기</b> <span class="tag">π0.5</span></figcaption></figure>
     </div>
     <h4>Story · 목표를 옮겨도 손이 따라오지 않던 정책</h4>
-    <p>놓을 곳을 10 cm 옮겨도 예측한 손끝이 거의 움직이지 않았습니다. 진단해 보니 원인은 둘이었습니다. 목표 정보가 행동을 만드는 부분까지 거의 전달되지 않는 구조였고, 학습 데이터의 목적지가 사실상 고정돼 있었습니다. 목표와 현재 손끝의 차이를 조건으로 만들어 행동을 만드는 모든 블록에 넣는 d-FiLM을 설계했고, 처음엔 영향이 0에서 시작하도록 해 기존 동작을 해치지 않게 했습니다. 목표 추종도는 0.02에서 0.61로 올랐고, d-FiLM만 뺀 대조군을 따로 학습해 효과를 분리한 뒤 기본 구조로 채택했습니다.</p>
+    <p>놓을 곳을 10 cm 옮겨도 예측한 손끝이 거의 움직이지 않았습니다. 진단해 보니 원인은 둘이었습니다. 목표 정보가 행동을 만드는 부분까지 거의 전달되지 않는 구조였고, 학습 데이터의 목적지가 사실상 고정돼 있었습니다. 목표와 현재 손끝의 차이를 조건으로 만들어 행동을 만드는 모든 블록에 넣는 d-FiLM을 설계했고, 처음엔 영향이 0에서 시작하도록 해 기존 동작을 해치지 않게 했습니다. 실기에서 목표를 10 cm 옮기면 손끝이 2.5–4.8 cm 따라오게 됐고(이전에는 거의 0), d-FiLM만 뺀 대조군을 따로 학습해 효과를 분리한 뒤 기본 구조로 채택했습니다.</p>
     <div class="flow">
       <div><b>머리 · 지시문</b>Florence-2</div>
       <div class="k"><b>손목 ×2</b>ALPS 인코더로 교체</div>
       <div class="k"><b>목표 − 손끝</b>d-FiLM 조건</div>
       <div><b>행동 생성</b>X-VLA · Flow Matching</div>
-      <div class="k"><b>잔차 보정</b>Flow Matching 헤드</div>
     </div>
     <h4>모델과 학습에서 직접 바꾼 것</h4>
     <ul class="tight">
-      <li><b>구조:</b> 손목 인코더를 DINOv3에서 ALPS ViT-B/16으로 바꾸고, 손끝 궤적 계획 → 기본 정책 → 잔차 Flow Matching 보정 헤드의 3단 구조를 설계했습니다. 과거 장면을 사건 기준 3시점으로 압축하는 시각 기억도 설계했습니다.</li>
+      <li><b>정책 선정:</b> Octo, SmolVLA, π0.5, X-VLA를 실기 성능과 Jetson AGX Orin 추론 지연 한계(350 ms)로 비교했습니다. X-VLA를 기반으로 학습했고, 빨대 집기가 잘 되고 지연이 한계 안에 드는 π0.5를 지금 쓰고 있습니다.</li>
+      <li><b>인코더:</b> 손목 인코더를 DINOv3에서 ALPS ViT-B/16으로 바꾸고, 손목 해상도는 접촉 예측 probe로 비교해 정했습니다.</li>
       <li><b>학습 버그:</b> bf16 가중치를 직접 갱신해 업데이트의 72–80%가 사라지던 문제를 찾아 fp32 마스터 가중치로 고쳤습니다. 1 epoch 뒤 val loss가 0.932에서 0.399로 내려갔습니다.</li>
       <li><b>실험 방식:</b> 기준 레시피에 한 번에 한 가지만 바꾼 실험 20여 개를 실기 검증 구간 50개와 95% 구간으로 판정했습니다. val loss 대신 목표 반응, 그리퍼 적중, 실기 성공으로 골랐고, seed만 바꾼 실험으로 잡음 폭부터 쟀습니다.</li>
       <li><b>데이터:</b> 데이터셋 규격과 검수 기준을 직접 정했습니다. 세 카메라를 촬영 시각에 맞춰 끝까지 재생해 승인된 구간만 학습에 들어갑니다. Remy에서는 데이터에 "뻗는 구간"이 없다는 걸 로그로 찾아, 테이크마다 시작 자세에서 합류하는 접근 경로를 붙였습니다.</li>
@@ -250,7 +250,7 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
     <p>결론은 이득을 실시간으로 바꾸는 게 아니라, 예측할 수 있는 토크(중력, 관성 M(q)q̈, 환산 관성, 마찰)를 피드포워드로 넣고 PD는 남은 오차만 맡게 하는 것이었습니다. 보행 로봇 액추에이터에서 쓰는 PD + FF와 같은 구조입니다. 표현할 수 없는 명령에서 관절이 힘을 잃고 처지는 대신 토크 봉투 안에서 제한하고 Kd로 제동하게 했고, 피드백 누락 판정도 벽시계 대신 연속 무응답 기준으로 바꿨습니다.</p>
     <table>
       <tr><th>실기 A/B</th><th class="num">결과</th></tr>
-      <tr><td>단일 관절 추종 오차</td><td class="num">28칸 중 23칸 개선 (p = 0.001)</td></tr>
+      <tr><td>단일 관절 추종 오차</td><td class="num">28개 비교 중 23개 개선 (p = 0.001)</td></tr>
       <tr><td>양팔 동시 5–15 Hz 진동</td><td class="num">−45%</td></tr>
       <tr><td>1.5–2배 속도에서 같은 정확도</td><td class="num">14관절 중 9개</td></tr>
       <tr><td>청크 이음새 명령 jerk (크로스페이드)</td><td class="num">−40~60%</td></tr>
