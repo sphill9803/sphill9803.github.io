@@ -99,6 +99,7 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
 .videos.remy { grid-template-columns: 1fr; }
   .videos.remy figure { max-width: 260px; }
   .project { padding: 22px; }
+  td.num { white-space: normal; }
   nav a.opt { display: none; }
 }
 </style>
@@ -128,7 +129,7 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
 <section id="introduce"><div class="wrap">
   <h2>Introduce</h2>
   <p>2024년 비욘드허니컴에 입사해 숯불 그릴 조리 로봇의 인식 알고리즘을 AI로 바꾸는 일부터 했습니다. 고기 인식, 멀티채널 인스턴스 분할, 마이야르(갈변) 인식을 만들었고, 불감지 AI를 만들면서 처음으로 로봇이 어떻게 움직여야 하는지를 설계하게 됐습니다. 어떤 고기든 구울 수 있는 범용 굽기 동작을 만들려다 보니 모터 제어까지 직접 하게 됐습니다.</p>
-  <p>하드웨어가 붙어 있으면 디버깅하는 재미가 있고, 짠 코드가 바로 눈앞에서 움직이는 게 좋아서 로봇에 남았습니다. 2026년 6월 회사가 VLA로 방향을 틀면서 단일 팔에서 시작해 9월부터 양팔, 11월부터 자체 액추에이터 로봇까지 VLA 모델을 직접 설계하고 학습해 왔습니다. 공개 모델을 그대로 쓰기보다 실기에서 드러난 실패의 원인을 찾아 구조와 데이터를 바꾸는 쪽이고, 그 모델이 실제로 매끄럽게 움직이도록 서보 제어까지 맡고 있습니다.</p>
+  <p>하드웨어가 붙어 있으면 디버깅하는 재미가 있고, 짠 코드가 바로 눈앞에서 움직이는 게 좋아서 로봇에 남았습니다. 2026년 6월 회사가 VLA로 방향을 틀면서 단일 팔에서 시작해 9월부터 양팔, 11월부터 자체 액추에이터 로봇까지 VLA 모델을 직접 설계하고 학습해 왔습니다. 공개 모델을 그대로 쓰기보다 실기에서 드러난 실패의 원인을 찾아 구조와 데이터를 바꾸는 쪽이고, 그 모델이 실제로 매끄럽게 움직이도록 서보 제어와 Rust 런타임, 배포까지 맡고 있습니다.</p>
   <div class="stats">
     <div class="stat"><div class="n">7→18</div><div class="c">VLA 실기 성공 (과제당 20회)<br>d-AdaLN · 학습 레시피</div></div>
     <div class="stat"><div class="n">2.5–4.8cm</div><div class="c">목표 10 cm 이동 시 손끝 반응<br>d-FiLM 설계 · 실기 (이전 ≈ 0)</div></div>
@@ -144,9 +145,9 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
     <dt>Robot · Control</dt><dd>MIT 모드 토크 제어(PD + FF), RTC, CAN-FD(SocketCAN), IK/FK, 중력보상, DMP, OpenArm 2.0, Remy, Indy7, reBot</dd>
     <dt>Data Collection</dt><dd>VR 텔레옵(Meta Quest 3S, WebRTC), 리더암 텔레옵, UMI 핸드헬드, 데이터셋 규격 · 검수 기준</dd>
     <dt>VLM · Perception</dt><dd>Embodied-R1.5, Florence-2, ALPS, DINOv3, SAM 3, OWLv2, YOLO</dd>
-    <dt>Training · Serving</dt><dd>PyTorch, LibTorch, TorchScript, CUDA Graph, vLLM(FP8), Ray, MLflow, ONNX</dd>
+    <dt>Training · Serving</dt><dd>PyTorch, LibTorch, TorchScript, TensorRT, CUDA Graph, vLLM(FP8), Ray, MLflow, ONNX</dd>
     <dt>Simulation</dt><dd>Isaac Sim</dd>
-    <dt>Language · System</dt><dd>Python, Rust, C++, TypeScript, ZeroMQ, gRPC, Jetson AGX Orin, Ubuntu</dd>
+    <dt>Language · System</dt><dd>Python, Rust, C++, TypeScript, ZeroMQ, gRPC, systemd, Jetson AGX Orin, Ubuntu</dd>
   </dl>
 </div></section>
 
@@ -156,6 +157,7 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
   <p style="color:var(--soft);">AI 2명, SW 1명, HW 5명 팀. VLA 모델 설계 · 학습, 로봇 제어, 셀 소프트웨어와 배포를 맡고 있습니다.</p>
   <ul class="tight">
     <li><b>2026.06 – 현재</b> · VLA 모델 설계 · 학습: 정책 비교 · 선정, 목표 조건(d-FiLM · d-AdaLN), 손목 인코더(ALPS), 데이터셋 규격 · 검수 기준</li>
+    <li><b>2026.10 – 현재</b> · Rust 로봇 런타임: CAN 서보 · 카메라 · 영상 경로 이관, 시스템 IO 최적화, 모델 배포 라인</li>
     <li><b>2026.09 – 현재</b> · 양팔 로봇 VLA 셀: ER + VLA 구조 설계, 추론 최적화, Jetson 배포, 11월부터 자체 액추에이터 로봇 Remy 이식</li>
     <li><b>2026.07 – 2026.11</b> · 로봇 제어: MIT 모드 서보(PD + 토크 피드포워드), 청크 재생, RTC</li>
     <li><b>2026.05 – 2026.08</b> · Indy7 · reBot: LeRobot 텔레옵 수집, ACT · SmolVLA 비교, Isaac Sim 비대칭 SAC</li>
@@ -228,7 +230,6 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
 
     <h4>그 밖에 직접 부딪힌 문제</h4>
     <ul class="tight">
-      <li><b>Python을 걷어낸 이유:</b> Jetson 한 대에 모델 세 개, 카메라 세 대, CAN 버스 두 개가 같이 돌았습니다. 운영 경로를 Rust와 LibTorch로 옮기며 같은 입력에 같은 출력이 나오는지 먼저 맞췄고(IK 차이 1.2e-15 rad 이하), IK는 27.2 → 4.1 ms, VLA 왕복은 246 → 177 ms가 됐습니다.</li>
       <li><b>완료 판정 환각:</b> ER 모델에 물체 목록과 미션 판정을 한 번에 물으면 하지도 않은 일을 완료라고 했습니다. 질문을 둘로 나누고, 완료는 정해 둔 체크 항목을 코드가 집계하게 바꿨습니다.</li>
       <li><b>손목 카메라 노출:</b> 팔을 들면 창문과 형광등 때문에 영상의 5–19%가 하얗게 날아갔습니다. 노출을 120 Hz 깜빡임 한 주기(8.3 ms)로 맞춰 0.17%로 줄였습니다.</li>
     </ul>
@@ -240,7 +241,53 @@ footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--m
     <p class="stack">Rust · LibTorch · CUDA Graph · vLLM · SAM 3 · Jetson AGX Orin</p>
   </article>
 
-  
+  <article class="project">
+    <div class="exp-head"><h3>Rust 로봇 런타임 · 시스템 IO 최적화 · 모델 배포 라인</h3><span class="period">2026.10 – 현재</span></div>
+    <div class="role">설계 · 구현 · 실기 A/B · 배포 · Jetson AGX Orin</div>
+    <p>양팔 셀의 서비스는 처음에 대부분 Python이었습니다. Jetson 한 대에서 모델 세 개, 카메라 세 대, CAN 버스 두 개가 같이 돌면 서로 시간을 빼앗아서, 느린 곳을 먼저 재고 그 경로부터 Rust로 옮겼습니다. 지금은 로봇이 움직이는 동안 카메라에서 모터까지 가는 경로에 Python이 없습니다. Python은 학습과 모델 내보내기에 남겼습니다.</p>
+    <div class="flow">
+      <div><b>카메라 · 관절</b>최신 값 읽기</div>
+      <div class="k"><b>정책 실행기</b>Rust, 요청 시점과 남은 동작 관리</div>
+      <div class="k"><b>추론 서버</b>Rust + TensorRT · LibTorch</div>
+      <div class="k"><b>IK · 충돌 검사</b>Rust</div>
+      <div><b>모터</b>CAN 서보</div>
+    </div>
+
+    <h4>Story · 제어식은 같은데 주기가 흔들리던 서보</h4>
+    <p>서보 루프가 Python 스레드에서 돌 때는 다른 스레드가 바빠지면 주기가 밀렸습니다. 제어식은 그대로 두고, 팔마다 CAN 버스를 하나씩 맡는 Rust 스레드로 옮겼습니다. 바로 보내고 받아 본 뒤 막힐 때만 기다리게 했고, 프레임마다 메모리를 새로 잡지 않게 했습니다. 가상 CAN에서 옮기기 전후의 명령이 비트 단위로 같은지 먼저 확인하고, 그다음 실기 A/B로 비교했습니다.</p>
+    <table>
+      <tr><th>옮긴 경로</th><th class="num">이전 대비</th></tr>
+      <tr><td>CAN 서보 주기 지터 (실기 A/B)</td><td class="num">약 1/7</td></tr>
+      <tr><td>CAN 서보 추종 오차 p99 (실기 A/B)</td><td class="num">약 −45%</td></tr>
+      <tr><td>CAN 서보 CPU 사용률 (실기 A/B)</td><td class="num">1/4 이하</td></tr>
+      <tr><td>카메라 3대 캡처 속도</td><td class="num">약 3.4배</td></tr>
+      <tr><td>카메라 녹화 처리량 (합성 부하)</td><td class="num">약 1.8배</td></tr>
+      <tr><td>VR 텔레옵 서버 CPU 사용률 (합성 세션)</td><td class="num">1/6 이하</td></tr>
+      <tr><td>X-VLA 추론 시간, CUDA Graph (출력 동일)</td><td class="num">약 −47%</td></tr>
+      <tr><td>IK</td><td class="num">27.2 → 4.1 ms</td></tr>
+      <tr><td>VLA 왕복, Rust + LibTorch</td><td class="num">246 → 177 ms</td></tr>
+    </table>
+
+    <h4>모델 배포 라인</h4>
+    <div class="flow">
+      <div><b>학습</b>Ray · MLflow</div>
+      <div><b>내보내기</b>Python과 출력 대조</div>
+      <div><b>전송</b>해시 검사</div>
+      <div><b>빌드</b>로봇이 쉴 때 TensorRT 변환</div>
+      <div><b>워밍업</b>별도 서버에서 확인</div>
+      <div class="k"><b>서빙</b>통과한 모델만 등록</div>
+    </div>
+    <p style="margin-top:14px;">학습한 체크포인트가 로봇에서 서빙되기까지를 도구 하나로 이었습니다. 내보낸 모델은 Python 구현과 출력을 대조해 통과해야 하고, 별도 서버에서 미리 돌려 본 뒤에야 로봇의 모델 목록에 오릅니다. 단계마다 상태를 남겨서, 중간에 끊기면 만들어 둔 결과부터 이어 갑니다.</p>
+
+    <h4>그 밖에 직접 부딪힌 문제</h4>
+    <ul class="tight">
+      <li><b>이관 검증:</b> 옮길 때마다 같은 입력에 같은 출력이 나오는지부터 맞췄습니다(IK 차이 1.2e-15 rad 이하).</li>
+      <li><b>GPU 나눠 쓰기:</b> 판정 VLM과 VLA가 GPU를 같이 쓰면 행동 생성이 두 배로 느려졌습니다. 로봇이 움직이는 동안에는 VLM 요청을 막았습니다.</li>
+      <li><b>로봇에서 하던 빌드:</b> 로봇 보드에서 컴파일하면 그동안 추론이 느려져서, 빌드를 별도 보드로 옮겼습니다.</li>
+      <li><b>카메라 복구:</b> 카메라 프로세스가 멈추거나 USB가 끊기면 감시 프로세스가 다시 올립니다.</li>
+    </ul>
+    <p class="stack">Rust · SocketCAN · ZeroMQ · WebRTC · TensorRT · LibTorch · CUDA Graph · systemd · Ray · MLflow</p>
+  </article>
 
   <article class="project">
     <div class="exp-head"><h3>로봇 제어 · MIT 모드 서보를 모델 토크 피드포워드로 다시 설계</h3><span class="period">2026.07 – 2026.11</span></div>
